@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>词盏 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">词</span>
+        <span class="brand-copy">
+          <strong>词盏</strong>
+          <small>划词词典</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <span id="saveStatus" class="save-status" role="status">已保存</span>
+        <span class="version">v1.0.0</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SELECT · LOOK UP · UNDERSTAND</p>
+          <h1>划过生词，<br><em>答案就在指尖。</em></h1>
+          <p class="lede">把有道与必应装进一枚小气泡。选中文字，点击「译」，双语释义、音标、发音、例句和短语立即展开。</p>
+          <div class="hero-points">
+            <span><i></i>双语释义</span>
+            <span><i></i>真人发音</span>
+            <span><i></i>无追踪</span>
+          </div>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-tabs">
+            <span class="preview-tab is-active"><b class="you">有</b>有道</span>
+            <span class="preview-tab"><b class="bin">B</b>必应</span>
+          </div>
+          <div class="preview-word">
+            <h2>serendipity</h2>
+            <div class="preview-phonetic"><span>美</span> [ˌserənˈdɪpəti] <b>◖</b></div>
+          </div>
+          <div class="preview-sense">
+            <span class="preview-pos">n.</span>
+            <p>意外发现美好事物的运气；机缘巧合</p>
+          </div>
+          <div class="preview-example">
+            <p>It was pure serendipity that we met.</p>
+            <small>我们的相遇纯属机缘巧合。</small>
+          </div>
+          <div class="preview-foot">
+            <span><i></i>释义来自有道词典</span>
+            <span>打开原页 ↗</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="welcome" class="welcome" hidden>
+        <span class="welcome-icon">✦</span>
+        <div>
+          <strong>安装完成，可以开始划词了。</strong>
+          <p>打开任意网页，选中一段英文或中文，点击浮出的「译」气泡。按 <kbd>Esc</kbd> 可以随时关闭面板。</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>划词方式</h2>
+              <p>决定选中文字之后，词盏如何出现。</p>
+            </div>
+            <label class="switch" title="开启或关闭划词">
+              <input type="checkbox" id="enabled">
+              <span class="track"></span>
+              <span class="sr-only">开启划词</span>
+            </label>
+          </div>
+
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="triggerMode" value="icon">
+              <span class="choice-body">
+                <span class="choice-glyph">译</span>
+                <span class="choice-text">
+                  <strong>悬浮气泡</strong>
+                  <small>选中后出现小图标，点击再查。不打扰阅读。</small>
+                </span>
+                <span class="radio-dot"></span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="triggerMode" value="instant">
+              <span class="choice-body">
+                <span class="choice-glyph is-instant">⚡</span>
+                <span class="choice-text">
+                  <strong>即时查询</strong>
+                  <small>选中即弹出结果，适合集中阅读与精读。</small>
+                </span>
+                <span class="radio-dot"></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>默认词典</h2>
+              <p>面板打开时优先展示哪一本词典。</p>
+            </div>
+          </div>
+
+          <div class="source-grid">
+            <label class="source-card">
+              <input type="radio" name="defaultSource" value="youdao">
+              <span class="source-body">
+                <span class="source-mark you">有</span>
+                <span class="source-text">
+                  <strong>有道词典</strong>
+                  <small>释义细、考试标签全</small>
+                </span>
+                <span class="radio-dot"></span>
+              </span>
+            </label>
+            <label class="source-card">
+              <input type="radio" name="defaultSource" value="bing">
+              <span class="source-body">
+                <span class="source-mark bin">B</span>
+                <span class="source-text">
+                  <strong>必应词典</strong>
+                  <small>柯林斯式英英解释</small>
+                </span>
+                <span class="radio-dot"></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card card-wide">
+          <div class="card-head">
+            <div>
+              <h2>阅读体验</h2>
+              <p>让弹窗更贴合你的阅读习惯。</p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>外观主题</strong>
+              <small>跟随系统，或固定为浅色 / 深色。</small>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="外观主题">
+              <label><input type="radio" name="theme" value="auto"><span>跟随系统</span></label>
+              <label><input type="radio" name="theme" value="light"><span>浅色</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>深色</span></label>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>显示例句</strong>
+              <small>在释义下方展示双语例句。</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="showExamples">
+              <span class="track"></span>
+              <span class="sr-only">显示例句</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>显示网络释义</strong>
+              <small>补充词典之外的常用译法。</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="showWeb">
+              <span class="track"></span>
+              <span class="sr-only">显示网络释义</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>自动朗读</strong>
+              <small>结果出现时自动播放首选发音。</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoSpeak">
+              <span class="track"></span>
+              <span class="sr-only">自动朗读</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>默认发音</strong>
+              <small>自动朗读、点击词头播放时优先使用这个口音。</small>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="默认发音">
+              <label><input type="radio" name="defaultPronunciation" value="us"><span>美音</span></label>
+              <label><input type="radio" name="defaultPronunciation" value="uk"><span>英音</span></label>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row-range">
+            <div class="setting-label">
+              <strong>划词长度上限</strong>
+              <small>超过这个长度的选区不会触发划词。</small>
+            </div>
+            <div class="range-wrap">
+              <input type="range" id="maxSelectionLength" min="20" max="200" step="10">
+              <output id="maxSelectionOutput" for="maxSelectionLength">80</output>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-wide shortcut-card">
+          <div class="shortcut-art" aria-hidden="true">⌥</div>
+          <div class="shortcut-copy">
+            <h2>键盘快捷键</h2>
+            <p>选中文字后，按下快捷键即可直接打开词盏，无需触碰鼠标。</p>
+            <div class="keys">
+              <kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>D</kbd>
+            </div>
+          </div>
+          <button type="button" id="openShortcuts" class="ghost-button">修改快捷键</button>
+        </section>
+      </div>
+
+      <footer class="page-foot">
+        <p>词盏不会记录或上传你的划词内容。查询请求由浏览器直接发往有道与必应。</p>
+        <p>如果词典页面结构发生变化，释义可能会暂时缺失。</p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

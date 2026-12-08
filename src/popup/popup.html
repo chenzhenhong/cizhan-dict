@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>词盏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">词</span>
+        <div class="brand-text">
+          <strong>词盏</strong>
+          <small>划词词典</small>
+        </div>
+      </div>
+      <label class="switch" title="开启或关闭划词">
+        <input type="checkbox" id="enabled">
+        <span class="track"></span>
+        <span class="sr-only">开启划词</span>
+      </label>
+    </header>
+
+    <div class="status" id="status">
+      <span class="status-dot"></span>
+      <span id="statusText">划词已开启</span>
+      <span class="status-hint">选中文字试试</span>
+    </div>
+
+    <section class="section">
+      <div class="label-row">
+        <span class="section-label">划词方式</span>
+      </div>
+      <div class="segmented">
+        <label>
+          <input type="radio" name="triggerMode" value="icon">
+          <span>悬浮气泡</span>
+        </label>
+        <label>
+          <input type="radio" name="triggerMode" value="instant">
+          <span>即时查询</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="label-row">
+        <span class="section-label">默认词典</span>
+        <span class="section-note">可在面板中切换</span>
+      </div>
+      <div class="sources">
+        <label class="source">
+          <input type="radio" name="defaultSource" value="youdao">
+          <span class="source-body">
+            <span class="source-mark you">有</span>
+            <span class="source-name">有道词典</span>
+            <span class="radio-dot"></span>
+          </span>
+        </label>
+        <label class="source">
+          <input type="radio" name="defaultSource" value="bing">
+          <span class="source-body">
+            <span class="source-mark bin">B</span>
+            <span class="source-name">必应词典</span>
+            <span class="radio-dot"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section theme-section">
+      <div class="label-row">
+        <span class="section-label">外观</span>
+      </div>
+      <div class="segmented theme-seg">
+        <label><input type="radio" name="theme" value="auto"><span>自动</span></label>
+        <label><input type="radio" name="theme" value="light"><span>浅色</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>深色</span></label>
+      </div>
+    </section>
+
+    <section class="section theme-section">
+      <div class="label-row">
+        <span class="section-label">默认发音</span>
+        <span class="section-note">自动朗读时优先</span>
+      </div>
+      <div class="segmented theme-seg">
+        <label><input type="radio" name="defaultPronunciation" value="us"><span>美音</span></label>
+        <label><input type="radio" name="defaultPronunciation" value="uk"><span>英音</span></label>
+      </div>
+    </section>
+
+    <div class="tip">
+      <span class="tip-bubble">译</span>
+      <span>在任意网页选中单词或短语，即可立即查询</span>
+    </div>
+
+    <footer class="foot">
+      <button type="button" id="openOptions" class="settings-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        全部设置
+      </button>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

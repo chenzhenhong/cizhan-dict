@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "词盏 · 划词词典",
+  "short_name": "词盏",
+  "version": "1.0.0",
+  "description": "像沙拉查词一样，划词即查有道与必应词典。双语释义、音标发音、例句短语，一个弹窗全都有。",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "词盏 · 划词词典",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://dict.youdao.com/*",
+    "https://www.bing.com/*",
+    "https://cn.bing.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/content/styles.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "lookup-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "查询当前选中的文字"
+    }
+  }
+}
