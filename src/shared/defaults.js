@@ -9,7 +9,7 @@
     theme: 'auto',              // auto | light | dark
     showExamples: true,
     showWeb: true,
-    autoSpeak: false,
+    autoSpeak: true,
     defaultPronunciation: 'us', // us | uk
     maxSelectionLength: 80
   });

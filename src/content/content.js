@@ -46,6 +46,7 @@
     anchor: null,
     bubbleInfo: null,
     audio: null,
+    autoSpoke: false,
     closeTimer: 0,
     toastTimer: 0,
     bubbleTimer: 0,
@@ -509,6 +510,7 @@
     state.results = new Map();
     state.requestSeq += 1;
     state.showAllExamples = false;
+    state.autoSpoke = false;
     state.open = true;
     state.pinned = false;
     hideBubble();
@@ -592,7 +594,8 @@
         throw new Error((response && response.error) || '查询失败，请稍后重试');
       }
       state.results.set(source, { status: 'ready', word, data: response.data });
-      if (state.settings.autoSpeak && state.activeSource === source) {
+      if (state.settings.autoSpeak && !state.autoSpoke && state.activeSource === source) {
+        state.autoSpoke = true;
         playFirstAudio(response.data);
       }
     } catch (err) {
