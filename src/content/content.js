@@ -47,7 +47,6 @@
     bubbleInfo: null,
     audio: null,
     autoSpoke: false,
-    hoverCloseTimer: 0,
     closeTimer: 0,
     toastTimer: 0,
     bubbleTimer: 0,
@@ -225,15 +224,9 @@
         openLookup(state.bubbleInfo.text, state.bubbleInfo.rect);
       }
     });
-    state.bubble.addEventListener('mouseleave', () => {
-      /* 气泡因打开面板而隐藏时会触发一次"伪离开"，此时不关闭面板。 */
-      if (state.bubble.hidden) return;
-      schedulePanelClose();
-    });
     state.bubble.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      cancelPanelClose();
       if (state.bubbleInfo) {
         openLookup(state.bubbleInfo.text, state.bubbleInfo.rect);
       }
@@ -242,8 +235,6 @@
     state.panel.addEventListener('pointerdown', (event) => {
       event.stopPropagation();
     });
-    state.panel.addEventListener('mouseenter', cancelPanelClose);
-    state.panel.addEventListener('mouseleave', schedulePanelClose);
 
     app.addEventListener('click', onAppClick);
     app.querySelector('.cz-tabs').addEventListener('keydown', onTabKeyDown);
@@ -352,21 +343,6 @@
   function hideBubble() {
     state.bubbleInfo = null;
     if (state.bubble) state.bubble.hidden = true;
-  }
-
-  /* 悬停触发的关闭逻辑：鼠标离开气泡/面板时延迟关闭，移入面板则取消。 */
-  function schedulePanelClose() {
-    if (!state.open || state.pinned || !state.panel || state.panel.hidden) return;
-    window.clearTimeout(state.hoverCloseTimer);
-    state.hoverCloseTimer = window.setTimeout(() => {
-      if (state.open && !state.pinned && !state.panel.hidden) {
-        closePanel();
-      }
-    }, 200);
-  }
-
-  function cancelPanelClose() {
-    window.clearTimeout(state.hoverCloseTimer);
   }
 
   function positionBubble(rect) {
@@ -544,7 +520,6 @@
     state.autoSpoke = false;
     state.open = true;
     state.pinned = false;
-    cancelPanelClose();
     if (state.bubbleInfo && state.bubbleInfo.text === text && state.bubble) {
       /* 悬停触发时保留气泡作为锚点，方便鼠标滑入面板。 */
       state.bubble.hidden = false;
